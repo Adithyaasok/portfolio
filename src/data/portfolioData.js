@@ -21,7 +21,7 @@ export const portfolioData = {
     // Keep URLs empty or null if they do not exist.
     // If gitHubUrl is empty or null, the UI shows "GitHub - coming soon" in a disabled state.
     gitHubUrl: "https://github.com/Adithyaasok",
-    resumeUrl: "/resume.pdf", // Expected path in the public folder
+    resumeUrl: `${import.meta.env.BASE_URL}resume.pdf`, // Expected path in the public folder
   },
   
   // Clean editorial details for education
@@ -158,19 +158,19 @@ export const portfolioData = {
       title: "Cloud Computing",
       provider: "NPTEL Online Certification",
       year: "2025",
-      verificationUrl: "/nptel-cloud-computing.pdf"
+      verificationUrl: `${import.meta.env.BASE_URL}nptel-cloud-computing.pdf`
     },
     {
       title: "BRICS Astronomy Data Science Training Programme",
       provider: "BRICS Astronomy Learning Management System (BALMS)",
       year: "2026",
-      verificationUrl: "/balms-internship.pdf"
+      verificationUrl: `${import.meta.env.BASE_URL}balms-internship.pdf`
     },
     {
       title: "Python Certification",
       provider: "RISS Technologies",
       year: "2025",
-      verificationUrl: "/python-certification.pdf"
+      verificationUrl: `${import.meta.env.BASE_URL}python-certification.pdf`
     },
     {
       title: "E-Business Certification",
