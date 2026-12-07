@@ -1,10 +1,7 @@
 // About.jsx
 import React from 'react';
-import { portfolioData } from '../data/portfolioData';
 
 export const About = () => {
-  const { personalInfo } = portfolioData;
-
   const infoItems = [
     { label: "Degree & Batch", value: "MCA (2025–2027)" },
     { label: "Current Academic Record", value: "CGPA 9.11" },

@@ -1,10 +1,7 @@
 // Resume.jsx
 import React from 'react';
-import { portfolioData } from '../data/portfolioData';
 
 export const Resume = () => {
-  const { personalInfo } = portfolioData;
-
   return (
     <section id="resume" className="resume-section">
       <div className="container">

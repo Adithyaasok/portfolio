@@ -1,6 +1,6 @@
 // Projects.jsx
 import React, { useState } from 'react';
-import { Eye, Terminal, ArrowRight } from 'lucide-react';
+import { Terminal, ArrowRight } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 import { Button } from '../components/Button';
 import { ProjectDetailsModal } from '../components/ProjectDetailsModal';
