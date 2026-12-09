@@ -1,38 +1,37 @@
 // About.jsx
 import React from 'react';
+import { portfolioData } from '../data/portfolioData';
 
 export const About = () => {
+  const { personalInfo } = portfolioData;
+
   const infoItems = [
-    { label: "Degree & Batch", value: "MCA (2025–2027)" },
-    { label: "Current Academic Record", value: "CGPA 9.11" },
-    { label: "Location", value: "Alappuzha, Kerala, India" },
-    { label: "Core Focus", value: "Software Development" },
-    { label: "Interest Fields", value: "AI / Emerging Technologies" }
+    { label: "Degree & Batch", value: "MCA (2025 – 2027)" },
+    { label: "Academic Record", value: "CGPA 9.11" },
+    { label: "Location", value: `${personalInfo.location}, ${personalInfo.country}` },
+    { label: "Primary Focus", value: "AI/ML & Software Development" },
+    { label: "Core Stack", value: "Python, Java, Flask, MySQL" }
   ];
 
   return (
     <section id="about" className="about-section">
       <div className="container">
-        <span className="section-tag">BACKGROUND</span>
-        <h2 className="section-title">About Me</h2>
-        
+        <span className="section-tag reveal">BACKGROUND</span>
+        <h2 className="section-title reveal">
+          About <span className="gradient-text">Me</span>
+        </h2>
+
         <div className="about-content-layout">
-          {/* About Text */}
-          <div className="about-text-column">
-            <p className="about-p-highlight">
-              I enjoy turning ideas into practical software solutions and continuously improving my technical skills through hands-on development.
-            </p>
+          <div className="about-text-column reveal">
+            <p className="about-p-highlight">{personalInfo.aboutIntro}</p>
             <p className="about-p-body">
-              As an MCA student at the Muthoot Institute of Technology and Science, I am building a strong foundation in software development, programming, databases, and machine learning. My practical experience includes developing desktop applications using Java, web applications, and AI-based projects using Python and computer vision.
+              As a Master of Computer Applications (MCA) student at Muthoot Institute of Technology and Science, I focus on combining strong computer science fundamentals with practical engineering across machine learning, web development, and database systems.
             </p>
-            <p className="about-p-body">
-              I am driven by a problem-solving mindset and enjoy working on real-world challenges, from developing software solutions to exploring AI-based applications. I am looking forward to gaining industry experience through an internship or junior developer role while continuing to strengthen my technical skills.
-            </p>
+            <p className="about-p-body">{personalInfo.objective}</p>
           </div>
 
-          {/* Quick Info Grid */}
-          <div className="about-info-column">
-            <div className="info-panel-title">Overview</div>
+          <div className="about-info-column glass-card reveal delay-100">
+            <div className="info-panel-title">Quick Snapshot</div>
             <div className="info-panel-grid">
               {infoItems.map((item, idx) => (
                 <div key={idx} className="info-grid-row">
@@ -46,96 +45,80 @@ export const About = () => {
       </div>
 
       <style>{`
-        .about-section {
-          background-color: var(--bg-secondary);
-          border-top: 1px solid var(--border-color);
-          border-bottom: 1px solid var(--border-color);
-        }
-        
         .about-content-layout {
           display: grid;
-          grid-template-columns: 1.1fr 0.9fr;
-          gap: 4rem;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 3rem;
           align-items: start;
         }
-        
+
         @media (max-width: 900px) {
           .about-content-layout {
             grid-template-columns: 1fr;
-            gap: 2.5rem;
+            gap: 2rem;
           }
         }
-        
+
         .about-text-column {
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
+          gap: 1.35rem;
         }
-        
+
         .about-p-highlight {
-          font-size: 1.25rem;
-          font-weight: 500;
+          font-family: var(--font-heading);
+          font-size: 1.35rem;
+          font-weight: 600;
           color: var(--text-primary);
           line-height: 1.5;
-          margin-bottom: 0.5rem;
         }
-        
+
         .about-p-body {
           font-size: 1rem;
           color: var(--text-secondary);
-          line-height: 1.6;
+          line-height: 1.75;
         }
-        
-        /* Info Grid Panel */
+
         .about-info-column {
-          background-color: var(--bg-primary);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
           padding: 2rem;
-          box-shadow: var(--shadow-sm);
         }
-        
+
         .info-panel-title {
-          font-family: var(--font-heading);
-          font-size: 1.1rem;
-          font-weight: 700;
-          color: var(--text-primary);
-          margin-bottom: 1.5rem;
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          font-weight: 600;
           text-transform: uppercase;
-          letter-spacing: 0.05em;
+          letter-spacing: 0.12em;
+          color: var(--accent-color);
+          margin-bottom: 1.25rem;
+          padding-bottom: 0.75rem;
+          border-bottom: 1px solid var(--border-color);
         }
-        
+
         .info-panel-grid {
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
+          gap: 1.05rem;
         }
-        
+
         .info-grid-row {
           display: flex;
           flex-direction: column;
-          border-bottom: 1px solid var(--border-color);
-          padding-bottom: 0.75rem;
+          gap: 0.15rem;
         }
-        
-        .info-grid-row:last-child {
-          border-bottom: none;
-          padding-bottom: 0;
-        }
-        
+
         .info-row-label {
-          font-size: 0.8rem;
-          font-weight: 600;
+          font-size: 0.76rem;
           color: var(--text-muted);
           text-transform: uppercase;
-          letter-spacing: 0.05em;
-          margin-bottom: 0.25rem;
+          letter-spacing: 0.06em;
+          font-weight: 600;
         }
-        
+
         .info-row-val {
-          font-size: 1rem;
-          font-weight: 500;
+          font-size: 0.98rem;
           color: var(--text-primary);
+          font-weight: 600;
         }
       `}</style>
     </section>

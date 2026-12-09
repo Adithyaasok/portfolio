@@ -1,6 +1,6 @@
 // Projects.jsx
 import React, { useState } from 'react';
-import { Terminal, ArrowRight } from 'lucide-react';
+import { Terminal, ArrowRight, Sparkles } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 import { Button } from '../components/Button';
 import { ProjectDetailsModal } from '../components/ProjectDetailsModal';
@@ -10,90 +10,83 @@ export const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const { projects } = portfolioData;
 
-  const featuredProject = projects.find(p => p.isFeatured);
-  const secondaryProjects = projects.filter(p => !p.isFeatured);
-
-  const openDetails = (project) => {
-    setSelectedProject(project);
-  };
-
-  const closeDetails = () => {
-    setSelectedProject(null);
-  };
+  const featuredProject = projects.find((p) => p.isFeatured);
+  const secondaryProjects = projects.filter((p) => !p.isFeatured);
 
   return (
     <section id="projects" className="projects-section">
       <div className="container">
-        <span className="section-tag">PORTFOLIO</span>
-        <h2 className="section-title">Projects</h2>
+        <span className="section-tag reveal">SELECTED WORK</span>
+        <h2 className="section-title reveal">
+          Featured <span className="gradient-text">Projects</span>
+        </h2>
 
         {/* Featured Project Layout */}
         {featuredProject && (
-          <div className="featured-project-container">
-            <span className="featured-badge">FEATURED CASE STUDY</span>
+          <div className="featured-project-container glass-card reveal">
+            <span className="featured-badge">
+              <Sparkles size={12} />
+              <span>FLAGSHIP PROJECT</span>
+            </span>
+
             <div className="featured-project-layout">
-              {/* Text Side */}
               <div className="featured-project-details">
                 <span className="project-category-tag">{featuredProject.category}</span>
                 <h3 className="featured-project-title">{featuredProject.title}</h3>
-                
                 <p className="project-brief-desc">{featuredProject.shortDescription}</p>
-                
+
                 <div className="featured-project-problem-solution">
                   <div className="p-s-block">
-                    <strong>Problem:</strong>
+                    <strong>Problem</strong>
                     <p>{featuredProject.problem}</p>
                   </div>
                   <div className="p-s-block">
-                    <strong>Solution:</strong>
+                    <strong>Solution</strong>
                     <p>{featuredProject.solution}</p>
                   </div>
                 </div>
 
                 <div className="project-tech-list">
-                  {featuredProject.technologies.slice(0, 6).map((tech) => (
+                  {featuredProject.technologies.map((tech) => (
                     <span key={tech} className="tech-tag-badge">{tech}</span>
                   ))}
-                  {featuredProject.technologies.length > 6 && (
-                    <span className="tech-tag-badge-more">+{featuredProject.technologies.length - 6} more</span>
-                  )}
                 </div>
 
                 <div className="featured-project-actions">
-                  <Button onClick={() => openDetails(featuredProject)} variant="primary">
-                    <span>View Case Study Details</span>
+                  <Button onClick={() => setSelectedProject(featuredProject)} variant="primary">
+                    <span>View Case Study</span>
                     <ArrowRight size={16} />
                   </Button>
-                  
-                  {featuredProject.githubUrl ? (
-                    <Button href={featuredProject.githubUrl} target="_blank" rel="noopener noreferrer" variant="secondary">
+
+                  {featuredProject.githubUrl && (
+                    <Button
+                      href={featuredProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="secondary"
+                    >
                       <GithubIcon size={16} />
-                      <span>Code Repository</span>
+                      <span>GitHub Repo</span>
                     </Button>
-                  ) : (
-                    <span className="disabled-badge" title="GitHub coming soon">
-                      GitHub coming soon
-                    </span>
                   )}
                 </div>
               </div>
 
-              {/* Graphic/Screenshot Side */}
+              {/* Dynamic Architecture Flow */}
               <div className="featured-project-preview">
                 <div className="featured-placeholder-card">
                   <div className="placeholder-hdr">
                     <Terminal size={14} />
-                    <span>HostelSync System Architecture</span>
+                    <span>{featuredProject.architectureTitle || `${featuredProject.title} Pipeline`}</span>
                   </div>
                   <div className="placeholder-bdy">
                     <div className="architecture-diagram">
-                      <div className="arch-node font-outfit">UI / Swing</div>
-                      <div className="arch-arrow">↓</div>
-                      <div className="arch-node font-outfit">MVC Controller</div>
-                      <div className="arch-arrow">↓</div>
-                      <div className="arch-node font-outfit">DAO Layer (JDBC)</div>
-                      <div className="arch-arrow">↓</div>
-                      <div className="arch-node font-outfit">MySQL DB</div>
+                      {(featuredProject.architectureSteps || []).map((step, i, arr) => (
+                        <React.Fragment key={step}>
+                          <div className="arch-node">{step}</div>
+                          {i < arr.length - 1 && <div className="arch-arrow">↓</div>}
+                        </React.Fragment>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -104,47 +97,57 @@ export const Projects = () => {
 
         {/* Secondary Projects Grid */}
         <div className="secondary-projects-grid">
-          {secondaryProjects.map((project) => (
-            <div key={project.id} className="secondary-project-card">
+          {secondaryProjects.map((project, idx) => (
+            <div
+              key={project.id}
+              className={`secondary-project-card glass-card reveal ${idx === 1 ? 'delay-100' : ''}`}
+            >
               <div className="sec-project-header">
                 <span className="project-category-tag">{project.category}</span>
                 <h3 className="sec-project-title">{project.title}</h3>
               </div>
-              
+
               <p className="sec-project-desc">{project.shortDescription}</p>
-              
+
               <div className="sec-project-features-preview">
-                <strong>Key Features:</strong>
+                <strong>Key Capabilities</strong>
                 <ul>
-                  {project.features.slice(0, 2).map((feat, idx) => (
-                    <li key={idx}>{feat.split(':')[0]}</li>
+                  {project.features.slice(0, 3).map((feat, i) => (
+                    <li key={i}>{feat.split(':')[0]}</li>
                   ))}
                 </ul>
               </div>
 
               <div className="project-tech-list">
-                {project.technologies.slice(0, 4).map((tech) => (
+                {project.technologies.slice(0, 5).map((tech) => (
                   <span key={tech} className="tech-tag-badge">{tech}</span>
                 ))}
-                {project.technologies.length > 4 && (
-                  <span className="tech-tag-badge-more">+{project.technologies.length - 4}</span>
+                {project.technologies.length > 5 && (
+                  <span className="tech-tag-badge-more">+{project.technologies.length - 5}</span>
                 )}
               </div>
 
               <div className="sec-project-actions">
-                <button className="sec-view-details-btn" onClick={() => openDetails(project)}>
-                  <span>View Project Details</span>
+                <button
+                  className="sec-view-details-btn"
+                  onClick={() => setSelectedProject(project)}
+                >
+                  <span>Case Study</span>
                   <ArrowRight size={14} />
                 </button>
-                
-                {project.githubUrl ? (
-                  <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="sec-git-link" aria-label="GitHub Repository">
-                    <GithubIcon size={18} />
+
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sec-git-link"
+                    aria-label={`${project.title} GitHub Repository`}
+                    title="View on GitHub"
+                  >
+                    <GithubIcon size={17} />
+                    <span>Code</span>
                   </a>
-                ) : (
-                  <span className="sec-git-link-disabled" title="GitHub coming soon">
-                    <GithubIcon size={18} />
-                  </span>
                 )}
               </div>
             </div>
@@ -152,352 +155,313 @@ export const Projects = () => {
         </div>
       </div>
 
-      {/* Details Modal */}
       {selectedProject && (
-        <ProjectDetailsModal project={selectedProject} onClose={closeDetails} />
+        <ProjectDetailsModal project={selectedProject} onClose={() => setSelectedProject(null)} />
       )}
 
       <style>{`
-        .projects-section {
-          background-color: var(--bg-primary);
-        }
-        
-        /* Featured Case Study */
         .featured-project-container {
-          background-color: var(--bg-secondary);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
           padding: 2.5rem;
-          margin-bottom: 4rem;
-          box-shadow: var(--shadow-md);
+          margin-bottom: 2.5rem;
           position: relative;
         }
-        
+
         @media (max-width: 768px) {
           .featured-project-container {
             padding: 1.5rem;
           }
         }
-        
+
         .featured-badge {
           position: absolute;
-          top: -12px;
+          top: -13px;
           left: 2rem;
-          background-color: var(--accent-color);
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          background: var(--accent-gradient);
           color: var(--accent-contrast);
-          font-family: var(--font-heading);
-          font-size: 0.75rem;
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
           font-weight: 700;
-          padding: 0.25rem 0.75rem;
-          border-radius: 4px;
-          letter-spacing: 0.05em;
+          padding: 0.3rem 0.85rem;
+          border-radius: 9999px;
+          letter-spacing: 0.06em;
         }
-        
+
         .featured-project-layout {
           display: grid;
           grid-template-columns: 1.2fr 0.8fr;
-          gap: 3rem;
-          align-items: start;
+          gap: 2.75rem;
+          align-items: center;
         }
-        
-        @media (max-width: 992px) {
+
+        @media (max-width: 960px) {
           .featured-project-layout {
             grid-template-columns: 1fr;
             gap: 2rem;
           }
         }
-        
+
         .featured-project-details {
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
+          gap: 1.15rem;
         }
-        
+
         .project-category-tag {
-          font-family: var(--font-heading);
-          font-size: 0.75rem;
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.1em;
           color: var(--accent-color);
         }
-        
+
         .featured-project-title {
-          font-size: 2rem;
+          font-size: clamp(1.65rem, 2.5vw, 2.1rem);
           font-weight: 800;
           letter-spacing: -0.02em;
         }
-        
+
         .project-brief-desc {
-          font-size: 1.05rem;
+          font-size: 1rem;
           color: var(--text-secondary);
-          line-height: 1.6;
+          line-height: 1.65;
         }
-        
+
         .featured-project-problem-solution {
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
           gap: 1rem;
-          background-color: var(--bg-primary);
+          background: var(--bg-tertiary);
           border: 1px solid var(--border-color);
-          border-radius: 6px;
+          border-radius: 12px;
           padding: 1.25rem;
         }
-        
-        .p-s-block strong {
-          font-size: 0.85rem;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: var(--text-primary);
-          display: block;
-          margin-bottom: 0.25rem;
+
+        @media (max-width: 640px) {
+          .featured-project-problem-solution {
+            grid-template-columns: 1fr;
+          }
         }
-        
+
+        .p-s-block strong {
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--accent-color);
+          display: block;
+          margin-bottom: 0.35rem;
+        }
+
         .p-s-block p {
-          font-size: 0.9rem;
+          font-size: 0.88rem;
           color: var(--text-secondary);
           margin: 0;
+          line-height: 1.55;
         }
-        
+
         .project-tech-list {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.45rem;
         }
-        
+
         .tech-tag-badge {
-          background-color: var(--bg-tertiary);
+          background: var(--bg-tertiary);
           border: 1px solid var(--border-color);
           color: var(--text-primary);
-          font-size: 0.75rem;
+          font-size: 0.76rem;
           font-weight: 500;
-          padding: 0.25rem 0.6rem;
-          border-radius: 4px;
+          padding: 0.25rem 0.65rem;
+          border-radius: 9999px;
         }
-        
+
         .tech-tag-badge-more {
           color: var(--text-muted);
           font-size: 0.75rem;
-          font-weight: 500;
           align-self: center;
+          padding-left: 0.2rem;
         }
-        
+
         .featured-project-actions {
           display: flex;
           align-items: center;
-          gap: 1.25rem;
-          margin-top: 0.5rem;
+          gap: 0.9rem;
+          margin-top: 0.4rem;
           flex-wrap: wrap;
         }
-        
-        .disabled-badge {
-          font-size: 0.85rem;
-          font-weight: 500;
-          color: var(--text-muted);
-          background-color: var(--bg-primary);
-          border: 1px solid var(--border-color);
-          padding: 0.6rem 1rem;
-          border-radius: 6px;
-          cursor: not-allowed;
-        }
-        
-        /* Featured Architecture Graphic */
-        .featured-project-preview {
-          width: 100%;
-        }
-        
+
         .featured-placeholder-card {
-          background-color: var(--bg-primary);
+          background: var(--bg-tertiary);
           border: 1px solid var(--border-color);
-          border-radius: 6px;
-          box-shadow: var(--shadow-sm);
+          border-radius: 14px;
           overflow: hidden;
         }
-        
+
         .placeholder-hdr {
-          background-color: var(--bg-tertiary);
+          padding: 0.8rem 1.15rem;
+          background: var(--bg-secondary);
           border-bottom: 1px solid var(--border-color);
-          padding: 0.6rem 1rem;
           display: flex;
           align-items: center;
-          gap: 0.4rem;
-          font-size: 0.75rem;
+          gap: 0.5rem;
+          font-family: var(--font-mono);
+          font-size: 0.76rem;
+          font-weight: 600;
           color: var(--text-secondary);
         }
-        
+
         .placeholder-bdy {
-          padding: 2rem 1.5rem;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 1.5rem;
-          text-align: center;
+          padding: 1.75rem 1.5rem;
         }
-        
+
         .architecture-diagram {
           display: flex;
           flex-direction: column;
           align-items: center;
-          width: 100%;
-          max-width: 200px;
+          gap: 0.5rem;
         }
-        
+
         .arch-node {
-          background-color: var(--bg-secondary);
-          border: 1px solid var(--border-color);
-          color: var(--text-secondary);
-          font-size: 0.75rem;
-          font-weight: 600;
-          padding: 0.4rem 0.8rem;
-          border-radius: 4px;
           width: 100%;
           text-align: center;
+          background: var(--bg-card);
+          border: 1px solid var(--border-color);
+          padding: 0.7rem 1rem;
+          border-radius: 10px;
+          font-family: var(--font-heading);
+          font-size: 0.88rem;
+          font-weight: 600;
+          color: var(--text-primary);
         }
-        
+
         .arch-arrow {
-          font-size: 0.75rem;
           color: var(--accent-color);
-          margin: 0.2rem 0;
-          font-weight: bold;
+          font-weight: 700;
+          font-size: 0.95rem;
         }
-        
-        .placeholder-img-lbl {
-          font-size: 0.75rem;
-          color: var(--text-muted);
-        }
-        
-        /* Secondary Grid Layout */
+
+        /* Secondary Grid */
         .secondary-projects-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 2.5rem;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
         }
-        
+
         @media (max-width: 768px) {
           .secondary-projects-grid {
             grid-template-columns: 1fr;
-            gap: 2rem;
           }
         }
-        
+
         .secondary-project-card {
-          background-color: var(--bg-secondary);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
           padding: 2rem;
           display: flex;
           flex-direction: column;
-          gap: 1.25rem;
-          box-shadow: var(--shadow-sm);
-          transition: border-color var(--transition-fast);
+          gap: 1.1rem;
         }
-        
+
         .secondary-project-card:hover {
-          border-color: var(--text-muted);
+          transform: translateY(-4px);
         }
-        
-        .sec-project-header {
-          display: flex;
-          flex-direction: column;
-          gap: 0.25rem;
-        }
-        
+
         .sec-project-title {
-          font-size: 1.5rem;
-          font-weight: 700;
+          font-size: 1.45rem;
+          font-weight: 800;
+          margin-top: 0.2rem;
         }
-        
+
         .sec-project-desc {
-          font-size: 0.95rem;
+          font-size: 0.94rem;
           color: var(--text-secondary);
           line-height: 1.6;
+        }
+
+        .sec-project-features-preview {
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-color);
+          border-radius: 10px;
+          padding: 0.95rem 1.1rem;
           flex-grow: 1;
         }
-        
-        .sec-project-features-preview {
-          background-color: var(--bg-primary);
-          border: 1px solid var(--border-color);
-          border-radius: 6px;
-          padding: 1rem;
-        }
-        
+
         .sec-project-features-preview strong {
-          font-size: 0.8rem;
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
           text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: var(--text-primary);
+          letter-spacing: 0.08em;
+          color: var(--accent-color);
           display: block;
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.45rem;
         }
-        
+
         .sec-project-features-preview ul {
           list-style: none;
-          padding: 0;
-          margin: 0;
           display: flex;
           flex-direction: column;
-          gap: 0.35rem;
+          gap: 0.3rem;
         }
-        
+
         .sec-project-features-preview li {
           font-size: 0.85rem;
           color: var(--text-secondary);
+          padding-left: 0.9rem;
           position: relative;
-          padding-left: 0.85rem;
         }
-        
+
         .sec-project-features-preview li::before {
-          content: "•";
+          content: "▸";
           color: var(--accent-color);
           position: absolute;
           left: 0;
         }
-        
+
         .sec-project-actions {
           display: flex;
           align-items: center;
           justify-content: space-between;
+          padding-top: 0.85rem;
           border-top: 1px solid var(--border-color);
-          padding-top: 1.25rem;
-          margin-top: 0.5rem;
+          margin-top: auto;
         }
-        
+
         .sec-view-details-btn {
           background: transparent;
           border: none;
           color: var(--accent-color);
-          font-size: 0.9rem;
           font-weight: 600;
-          cursor: pointer;
-          display: flex;
+          font-size: 0.9rem;
+          display: inline-flex;
           align-items: center;
           gap: 0.4rem;
-          padding: 0;
-          transition: color var(--transition-fast);
+          cursor: pointer;
+          transition: gap var(--transition-fast);
         }
-        
+
         .sec-view-details-btn:hover {
-          color: var(--accent-hover);
+          gap: 0.65rem;
         }
-        
+
         .sec-git-link {
-          color: var(--text-secondary);
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          transition: color var(--transition-fast);
-        }
-        
-        .sec-git-link:hover {
+          gap: 0.4rem;
+          padding: 0.4rem 0.85rem;
+          border-radius: 9999px;
+          background: var(--bg-tertiary);
+          border: 1px solid var(--border-color);
           color: var(--text-primary);
+          font-size: 0.82rem;
+          font-weight: 600;
+          transition: all var(--transition-fast);
         }
-        
-        .sec-git-link-disabled {
-          color: var(--text-muted);
-          opacity: 0.4;
-          cursor: not-allowed;
-          display: flex;
-          align-items: center;
+
+        .sec-git-link:hover {
+          border-color: var(--border-hover);
+          color: var(--accent-color);
         }
       `}</style>
     </section>

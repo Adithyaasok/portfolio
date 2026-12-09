@@ -1,5 +1,6 @@
 // App.jsx
 import React, { useState, useEffect } from 'react';
+import { ArrowUp } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { About } from './sections/About';
@@ -11,19 +12,19 @@ import { Leadership } from './sections/Leadership';
 import { Resume } from './sections/Resume';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    // Check localStorage or system preferences
     const savedTheme = localStorage.getItem('portfolio-theme');
-    if (savedTheme) {
-      return savedTheme;
-    }
+    if (savedTheme) return savedTheme;
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     return systemPrefersDark ? 'dark' : 'light';
   });
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
-  // Apply theme class to document element
+  useScrollReveal();
+
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'light') {
@@ -34,12 +35,24 @@ function App() {
     localStorage.setItem('portfolio-theme', theme);
   }, [theme]);
 
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 400);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
   };
 
   return (
     <div className="portfolio-app">
+      {/* Ambient Animated Background Glow Orbs */}
+      <div className="blob-container" aria-hidden="true">
+        <div className="bg-blob blob-1" />
+        <div className="bg-blob blob-2" />
+      </div>
+
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main>
         <Hero />
@@ -53,6 +66,15 @@ function App() {
         <Contact />
       </main>
       <Footer />
+
+      <a
+        href="#home"
+        className={`back-to-top ${showBackToTop ? 'show' : ''}`}
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <ArrowUp size={18} />
+      </a>
     </div>
   );
 }

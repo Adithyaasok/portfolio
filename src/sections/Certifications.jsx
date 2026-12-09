@@ -1,6 +1,6 @@
 // Certifications.jsx
 import React from 'react';
-import { Award, ExternalLink, Calendar } from 'lucide-react';
+import { Award, ExternalLink, Calendar, BadgeCheck } from 'lucide-react';
 import { Button } from '../components/Button';
 import { portfolioData } from '../data/portfolioData';
 
@@ -10,12 +10,14 @@ export const Certifications = () => {
   return (
     <section id="certifications" className="certifications-section">
       <div className="container">
-        <span className="section-tag">CREDENTIALS</span>
-        <h2 className="section-title">Certifications</h2>
-        
+        <span className="section-tag reveal">CREDENTIALS</span>
+        <h2 className="section-title reveal">
+          Verified <span className="gradient-text">Certifications</span>
+        </h2>
+
         <div className="certs-grid">
           {certifications.map((cert, idx) => (
-            <div key={idx} className="cert-card">
+            <div key={cert.title} className={`cert-card glass-card reveal ${idx % 2 === 1 ? 'delay-100' : ''}`}>
               <div className="cert-header">
                 <span className="cert-icon-box">
                   <Award size={20} />
@@ -27,112 +29,126 @@ export const Certifications = () => {
                   </span>
                 )}
               </div>
-              
+
               <h3 className="cert-title">{cert.title}</h3>
               <p className="cert-provider">{cert.provider}</p>
-              
-              {cert.verificationUrl ? (
+
+              {cert.badge && (
+                <div className="cert-score-pill">
+                  <BadgeCheck size={14} />
+                  <span>{cert.badge}</span>
+                </div>
+              )}
+
+              {cert.verificationUrl && (
                 <div className="cert-action">
-                  <Button href={cert.verificationUrl} target="_blank" rel="noopener noreferrer" variant="secondary" className="cert-verify-btn">
-                    <span>Verify Credential</span>
+                  <Button
+                    href={cert.verificationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="secondary"
+                    className="cert-verify-btn"
+                  >
+                    <span>View Certificate</span>
                     <ExternalLink size={12} />
                   </Button>
                 </div>
-              ) : null}
+              )}
             </div>
           ))}
         </div>
       </div>
 
       <style>{`
-        .certifications-section {
-          background-color: var(--bg-secondary);
-          border-top: 1px solid var(--border-color);
-          border-bottom: 1px solid var(--border-color);
-        }
-        
         .certs-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 2rem;
+          gap: 1.75rem;
         }
-        
+
         @media (max-width: 768px) {
           .certs-grid {
             grid-template-columns: 1fr;
-            gap: 1.5rem;
           }
         }
-        
+
         .cert-card {
-          background-color: var(--bg-primary);
-          border: 1px solid var(--border-color);
-          border-radius: 6px;
           padding: 1.75rem;
           display: flex;
           flex-direction: column;
-          gap: 1rem;
-          box-shadow: var(--shadow-sm);
-          transition: border-color var(--transition-fast);
+          gap: 0.85rem;
         }
-        
+
         .cert-card:hover {
-          border-color: var(--text-muted);
+          transform: translateY(-3px);
         }
-        
+
         .cert-header {
           display: flex;
           align-items: center;
           justify-content: space-between;
         }
-        
+
         .cert-icon-box {
           color: var(--accent-color);
-          background-color: var(--accent-tint);
-          width: 38px;
-          height: 38px;
-          border-radius: 6px;
+          background: var(--accent-tint);
+          width: 40px;
+          height: 40px;
+          border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
-          border: 1px solid rgba(59, 130, 246, 0.2);
         }
-        
+
         .cert-year-badge {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 0.25rem;
-          font-size: 0.75rem;
+          gap: 0.3rem;
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
           font-weight: 600;
           color: var(--text-secondary);
-          background-color: var(--bg-secondary);
+          background: var(--bg-tertiary);
           border: 1px solid var(--border-color);
-          padding: 0.15rem 0.5rem;
-          border-radius: 4px;
+          padding: 0.22rem 0.6rem;
+          border-radius: 9999px;
         }
-        
+
         .cert-title {
-          font-size: 1.2rem;
+          font-size: 1.18rem;
           font-weight: 700;
           line-height: 1.3;
         }
-        
+
         .cert-provider {
-          font-size: 0.95rem;
+          font-size: 0.92rem;
           color: var(--text-secondary);
           flex-grow: 1;
         }
-        
+
+        .cert-score-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          width: fit-content;
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: var(--accent-color);
+          background: var(--accent-gradient-soft);
+          border: 1px solid var(--border-hover);
+          padding: 0.3rem 0.75rem;
+          border-radius: 9999px;
+        }
+
         .cert-action {
           border-top: 1px solid var(--border-color);
-          padding-top: 1rem;
-          margin-top: 0.5rem;
+          padding-top: 0.95rem;
+          margin-top: 0.25rem;
         }
-        
+
         .cert-verify-btn {
-          padding: 0.4rem 0.8rem;
+          padding: 0.45rem 0.95rem;
           font-size: 0.8rem;
-          width: fit-content;
         }
       `}</style>
     </section>
