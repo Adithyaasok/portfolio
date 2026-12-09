@@ -9,8 +9,8 @@ export const About = () => {
     { label: "Degree & Batch", value: "MCA (2025 – 2027)" },
     { label: "Academic Record", value: "CGPA 9.11" },
     { label: "Location", value: `${personalInfo.location}, ${personalInfo.country}` },
-    { label: "Primary Focus", value: "AI/ML & Software Development" },
-    { label: "Core Stack", value: "Python, Java, Flask, MySQL" }
+    { label: "Primary Focus", value: "Software Development" },
+    { label: "Core Stack", value: "Python, Java, ML, MySQL" }
   ];
 
   return (

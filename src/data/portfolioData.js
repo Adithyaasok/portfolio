@@ -4,7 +4,7 @@
 export const portfolioData = {
   personalInfo: {
     name: "Adithya Asok Kumar",
-    title: "MCA Student • AI/ML & Software Developer",
+    title: "MCA Student • Software Developer",
     subtitle: "MCA Student • Python • Java • Machine Learning • Web Technologies • MySQL",
     location: "Alappuzha, Kerala",
     postalCode: "688523",
@@ -15,18 +15,18 @@ export const portfolioData = {
     // Core Positioning
     statusBadge: "Open to Internships & Software Roles",
     typingRoles: [
-      "AI & ML Clinical Systems",
-      "Full-Stack Web Applications",
-      "Java Desktop Architecture",
+      "Machine Learning Solutions",
+      "Software Development",
+      "Web & Android Applications",
       "Practical Real-World Software"
     ],
     heroHeadline: "Building Practical Software & Intelligent Systems.",
     heroDescription:
-      "MCA student at Muthoot Institute of Technology and Science (CGPA 9.11) building machine learning applications, full-stack web tools, and role-based desktop software with Python, Java, and MySQL.",
+      "MCA student at Muthoot Institute of Technology and Science (CGPA 9.11) building machine learning applications, web platforms, and Android/Java software with Python, Java, and MySQL.",
     objective:
       "Aims to build a successful professional career by seeking challenging opportunities in a reputed organization where I can apply my knowledge, skills, and capabilities for continuous learning, professional growth, and meaningful contribution towards organizational success.",
     aboutIntro:
-      "I enjoy turning complex problems into clean, practical software—from EEG seizure detection pipelines with XGBoost and Flask to role-based Java applications and computer vision security tools.",
+      "I enjoy turning ideas into practical software solutions—from machine learning systems and full-stack web applications to Android apps and database-driven tools.",
 
     // Social / Professional Links
     gitHubUrl: "https://github.com/Adithyaasok",
@@ -78,14 +78,14 @@ export const portfolioData = {
   // Categorized skills matching updated resume
   skills: {
     programming: ["C", "Python", "Java", "Object-Oriented Programming"],
-    webDevelopment: ["HTML", "CSS", "JavaScript", "Flask", "Bootstrap 5"],
+    webDevelopment: ["HTML", "CSS", "JavaScript", "Flask", "Bootstrap 5", "Android (Java / XML)"],
     machineLearning: [
       "Machine Learning",
       "XGBoost",
       "Scikit-learn",
       "Signal Processing (MNE)"
     ],
-    databases: ["MySQL", "Database Management (DBMS)", "JDBC"],
+    databases: ["MySQL", "Firebase", "Database Management (DBMS)", "JDBC"],
     professional: [
       "Communication",
       "Teamwork",
@@ -133,6 +133,27 @@ export const portfolioData = {
         "Diagnostic Reporting: Generates structured clinical summaries and seizure event reports for medical professionals."
       ],
       githubUrl: "https://github.com/Adithyaasok/BrainCare-AI",
+      liveUrl: ""
+    },
+    {
+      id: "campus-marketplace",
+      title: "CAMPUS MARKETPLACE",
+      category: "Android Application",
+      shortDescription:
+        "A peer-to-peer campus marketplace Android application built with Java, Firebase, and XML, featuring user authentication, product listings, search, filtering, and wishlist management.",
+      problem:
+        "Students on campus lack a dedicated, trusted platform to buy, sell, and discover second-hand academic books, electronics, and essentials within their college community.",
+      solution:
+        "Developed a native Android application in Java and XML powered by Firebase Authentication and real-time cloud storage, enabling seamless listings, category filtering, search, and wishlist tracking.",
+      technologies: ["Java", "Android", "Firebase", "XML"],
+      isFeatured: false,
+      features: [
+        "User Authentication: Secure student sign-up and login flow via Firebase Authentication.",
+        "Product Listings & Discovery: Create, browse, search, and filter campus item listings in real time.",
+        "Wishlist Management: Save and manage favorite items for quick follow-up.",
+        "Responsive Android UI: Clean Material-inspired XML layouts optimized for mobile usability."
+      ],
+      githubUrl: "https://github.com/Adithyaasok/Campus-Marketplace",
       liveUrl: ""
     },
     {
@@ -184,9 +205,9 @@ export const portfolioData = {
     {
       title: "Cyber Security And Privacy",
       provider: "NPTEL Online Certification",
-      badge: "Score: 96% • Elite + Gold",
-      year: "NPTEL",
-      verificationUrl: ""
+      badge: "Score: 96% • Elite + Gold • Top 1%",
+      year: "2026",
+      verificationUrl: `${import.meta.env.BASE_URL}nptel-cyber-security.pdf`
     },
     {
       title: "Cloud Computing",

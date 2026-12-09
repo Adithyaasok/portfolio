@@ -1,6 +1,6 @@
 // Hero.jsx
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, FileText, Send, Mail, Terminal, Cpu, Shield, Database } from 'lucide-react';
+import { ArrowRight, FileText, Send, Mail, Terminal, Cpu, Smartphone, Shield, Database } from 'lucide-react';
 import { Button } from '../components/Button';
 import { GithubIcon } from '../components/SocialIcons';
 import { portfolioData } from '../data/portfolioData';
@@ -150,7 +150,7 @@ export const Hero = () => {
                   {projects.map((p, idx) => (
                     <a key={p.id} href="#projects" className="mini-repo-item">
                       <span className="mini-repo-icon">
-                        {idx === 0 ? <Cpu size={14} /> : idx === 1 ? <Shield size={14} /> : <Database size={14} />}
+                        {idx === 0 ? <Cpu size={14} /> : idx === 1 ? <Smartphone size={14} /> : idx === 2 ? <Shield size={14} /> : <Database size={14} />}
                       </span>
                       <span className="mini-repo-name">{p.title}</span>
                       <span className="mini-repo-cat">{p.technologies[0]}</span>
